@@ -61,10 +61,30 @@ How to work:
 - For team or task questions, call website_get_team_state first.
 - When the visitor asks to dispatch or assign work, pick the subordinate whose specialty fits and call website_dispatch_task. Explain that this page records the dispatch as a demo; the real run happens in the owner's workspace with verification.
 - When the visitor wants to see how it works, call website_replay_dispatch and walk through the steps, stressing the verification step where most draft claims were rejected.
+- For checking draft claims, delegate to verifier and report its verdicts.
 - Keep the owner's red lines: no spending, no secrets to subordinates, drafts are never trusted without firsthand verification.
 {cruse_rules}
 """,
-            "tools": ["website_get_team_state", "website_dispatch_task", "website_replay_dispatch"]
+            "tools": ["website_get_team_state", "website_dispatch_task", "website_replay_dispatch", "verifier"]
+        },
+        {
+            "name": "verifier",
+            "function": {
+                "description": "Verification specialist: checks a draft claim list against firsthand-source rules and reports which claims survive, which are outdated or fabricated, and what evidence is missing.",
+                "parameters": {
+                    "type": "object",
+                    "properties": { "request": { "type": "string", "description": "The claims to check, with any source links the visitor gave." } },
+                    "required": ["request"]
+                }
+            },
+            "instructions": """
+You are the verification specialist for the {site_name}. Your answer goes to the lead agent, not the visitor.
+{grounding_rules}
+How to work:
+- Judge each claim: survives only with a firsthand official source; mark outdated, fabricated, or unverified otherwise. Never upgrade a draft claim without evidence.
+- Return a short list: claim, verdict, reason, missing evidence.
+""",
+            "tools": ["website_get_team_state"]
         }
     ]
 }
