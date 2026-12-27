@@ -1,0 +1,77 @@
+{
+  "brand": "Multi-Agent Command Desk Assistant",
+  "networks": [
+    {
+      "name": "command_desk",
+      "front_man": "wally_lead",
+      "hocon": "./command_desk.network.json",
+      "description": "Lead agent Wally coordinates five subordinate AIs; drafts are verified against firsthand sources before reporting.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Who is on the team and what is each subordinate good at?",
+        "Dispatch a research task about free AI quotas to Gemini",
+        "Replay a real dispatch so I can see the verification step",
+        "Book me a flight to Tokyo"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "command_desk",
+    "front_man": "wally_lead",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#7c3aed"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "command_desk",
+        "front_man": "wally_lead",
+        "aliases": [
+          "command_desk",
+          "wally_lead"
+        ],
+        "url": "command_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_team_state",
+      "dispatch_task",
+      "replay_dispatch"
+    ]
+  }
+}

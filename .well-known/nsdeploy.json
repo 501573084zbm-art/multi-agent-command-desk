@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "command_desk",
+      "front_man": "wally_lead",
+      "aliases": [
+        "command_desk",
+        "wally_lead"
+      ],
+      "url": "command_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

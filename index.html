@@ -1,27 +1,31 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Multi-Agent Command Desk — Demo (Replay)</title>
-<style>body{margin:0;font-family:system-ui,sans-serif;background:#14101f;color:#eee}header{padding:20px;text-align:center}h1{margin:0;font-size:24px}.sub{color:#b9a8d9;font-size:14px}
+<title>Multi-Agent Command Desk — Open Agentic Website</title>
+<link rel="stylesheet" href="assistant.css">
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#14101f;color:#eee}header{padding:20px;text-align:center}h1{margin:0;font-size:24px}.sub{color:#b9a8d9;font-size:14px;max-width:800px;margin:8px auto}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;padding:16px;max-width:1000px;margin:auto}
 .card{background:#221a38;border:1px solid #3d2f63;border-radius:14px;padding:16px}.dot{width:10px;height:10px;border-radius:50%;background:#4ade80;display:inline-block}
 button{background:#7c3aed;color:#fff;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;font-size:15px}
 #log{max-width:1000px;margin:0 auto 30px;padding:0 16px}.msg{background:#1d1730;border-left:3px solid #7c3aed;border-radius:8px;padding:10px 14px;margin:8px 0;white-space:pre-wrap}
-.badge{background:#f59e0b;color:#000;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700}</style></head><body>
-<header><h1>🏢 Multi-Agent Command Desk <span class="badge">REPLAY DEMO</span></h1>
-<p class="sub">Lead agent Wally coordinates five subordinate AIs · dispatch → verify → report · zero keys in this page, replies replayed from real tasks (sanitized)</p>
-<button onclick="run()">▶ Replay a real dispatch</button></header>
+.badge{background:#4ade80;color:#000;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700}
+#assistant{max-width:1000px;margin:0 auto 40px;padding:0 16px}</style>
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script></head><body>
+<header><h1>🏢 Multi-Agent Command Desk <span class="badge">OPEN AGENTIC WEBSITE</span></h1>
+<p class="sub">Lead agent Wally coordinates five subordinate AIs · dispatch → verify against firsthand sources → purified report. This page is an agent network you can talk to below with your own LLM key (BYOK) — the site holds no keys and pays nothing.</p>
+<button id="replay">▶ Replay a real dispatch</button></header>
 <div class="grid" id="cards"></div><div id="log"></div>
-<script>
-const agents=[["Gemini","summarization · long context"],["Groq","fast translation · batch"],["Kimi","Chinese writing · code"],["OpenRouter","free model supermarket"],["Zhipu GLM","Chinese · image/video"]];
-document.getElementById('cards').innerHTML=agents.map(a=>`<div class="card"><span class="dot"></span> <b>${a[0]}</b><p>${a[1]}</p><small>free tier</small></div>`).join('');
-const script=[
-["Owner → Wally","Collect firsthand info: AI tools + free quotas + contests. Verify everything."],
-["Wally → 5 subordinates","Split topics, fed firsthand source material, drafts only — no fabrication."],
-["Gemini (draft)","Free API platforms list… (draft, unverified)"],
-["Groq (draft)","Free GPU platforms list… (draft, unverified)"],
-["Kimi (draft)","Domestic free AI tools… (draft, unverified)"],
-["Wally verification","Checked each claim against official pages: most drafts outdated/fabricated. Kept only 3 of ~30 claims."],
-["Wally → Owner","Purified report: Zhipu BigModel free tier worth recruiting; Colab as GPU backup; Hunyuan3D to try. Originals archived."]];
-let i=0;function run(){const log=document.getElementById('log');log.innerHTML='';i=0;
-const t=setInterval(()=>{if(i>=script.length){clearInterval(t);return}
-const d=document.createElement('div');d.className='msg';d.textContent=script[i][0]+': '+script[i][1];log.appendChild(d);i++},900)}
-</script></body></html>
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask Wally, the lead agent</h2>
+  <p>Ask about the team, dispatch a demo task to a subordinate, or replay a real verified dispatch.</p>
+  <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Your key stays in your browser.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+</body></html>
